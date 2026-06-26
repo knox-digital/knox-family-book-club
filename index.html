@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Knox Family Book Club</title>
+  <style>
+    :root{
+      --bg:#fff8ec;--card:#ffffff;--ink:#172033;--muted:#64748b;--line:#eadfcd;
+      --primary:#7c3aed;--pink:#ec4899;--orange:#f97316;--green:#16a34a;--red:#ef4444;--blue:#0ea5e9;--gold:#facc15;
+      --shadow:0 18px 45px rgba(31,41,55,.12);--radius:24px;
+    }
+    *{box-sizing:border-box} html{scroll-behavior:smooth} body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Arial,sans-serif;background:radial-gradient(circle at top left,#fff2b8,transparent 32%),radial-gradient(circle at top right,#dbeafe,transparent 34%),var(--bg);color:var(--ink)}
+    button,input,select,textarea{font:inherit} button{cursor:pointer;border:0} .app{max-width:1180px;margin:auto;padding:16px 16px 92px}
+    .hero{background:linear-gradient(135deg,#7c3aed,#ec4899 55%,#f97316);color:white;border-radius:32px;padding:24px;box-shadow:var(--shadow);position:relative;overflow:hidden}.hero:after{content:"📚";position:absolute;right:18px;top:8px;font-size:96px;opacity:.18}.eyebrow{font-weight:950;letter-spacing:.08em;text-transform:uppercase;font-size:12px;opacity:.88}.hero h1{margin:8px 0 8px;font-size:clamp(31px,8vw,58px);line-height:.95}.hero p{margin:0;max-width:760px;font-size:16px;opacity:.95}.hero-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+    .btn{border-radius:16px;padding:13px 16px;font-weight:950;background:#f3f4f6;color:#111827;box-shadow:0 8px 18px rgba(0,0,0,.08);transition:.16s}.btn:hover{transform:translateY(-1px)}.btn.primary{background:#111827;color:#fff}.btn.gold{background:#fde047}.btn.green{background:#dcfce7;color:#14532d}.btn.blue{background:#dbeafe;color:#1e3a8a}.btn.purple{background:#ede9fe;color:#4c1d95}.btn.red{background:#fee2e2;color:#7f1d1d}.btn.small{padding:8px 11px;border-radius:12px;font-size:13px}.btn.full{width:100%}
+    .tabs{position:sticky;top:0;z-index:20;background:rgba(255,248,236,.92);backdrop-filter:blur(12px);display:flex;gap:8px;overflow:auto;padding:12px 0;margin:8px 0}.tab{white-space:nowrap;border:1px solid var(--line);background:white;border-radius:999px;padding:10px 14px;font-weight:950}.tab.active{background:#111827;color:white;border-color:#111827}
+    .grid{display:grid;grid-template-columns:repeat(12,1fr);gap:14px}.card{background:rgba(255,255,255,.94);border:1px solid var(--line);border-radius:var(--radius);padding:16px;box-shadow:0 10px 28px rgba(31,41,55,.07)}.span-12{grid-column:span 12}.span-8{grid-column:span 8}.span-6{grid-column:span 6}.span-4{grid-column:span 4}.span-3{grid-column:span 3}.card h2,.card h3{margin:0 0 12px}.muted{color:var(--muted)}.metric{display:flex;align-items:center;justify-content:space-between;gap:10px}.metric b{font-size:24px}.pill{display:inline-flex;align-items:center;gap:6px;border-radius:999px;background:#f3f4f6;padding:7px 10px;font-weight:850;font-size:13px;margin:2px}.progress{height:14px;border-radius:99px;background:#e5e7eb;overflow:hidden}.bar{height:100%;border-radius:99px;background:linear-gradient(90deg,#22c55e,#0ea5e9,#7c3aed);width:0%;transition:.4s}.section{display:none}.section.active{display:block}.list{display:grid;gap:10px}.row{display:flex;align-items:center;justify-content:space-between;gap:10px;border:1px solid var(--line);background:#fff;border-radius:18px;padding:12px}.avatar{width:58px;height:58px;border-radius:18px;object-fit:cover;background:#f3f4f6;display:grid;place-items:center;font-size:30px;flex:none}.player-card{position:relative;overflow:hidden}.player-top{display:flex;gap:12px;align-items:center}.player-name{font-size:20px;font-weight:950}.mini-title{font-size:13px;font-weight:950;color:#475569;text-transform:uppercase;letter-spacing:.04em;margin:12px 0 6px}.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}.stat{background:#f9fafb;border-radius:15px;padding:10px}.stat small{display:block;color:var(--muted);font-weight:850}.stat b{font-size:18px}.action-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}.money-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.leader-row{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center}.rank{font-size:22px;font-weight:950}.badge{display:inline-flex;align-items:center;gap:6px;background:#fff7ed;border:1px solid #fed7aa;border-radius:14px;padding:8px 10px;font-weight:900;margin:4px}.form{display:grid;gap:10px}label{font-weight:900;font-size:13px}input,select,textarea{width:100%;border:1px solid var(--line);border-radius:16px;padding:13px;background:#fff;color:var(--ink)}textarea{min-height:88px;resize:vertical}.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}.three{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.modal{position:fixed;inset:0;background:rgba(17,24,39,.55);display:none;align-items:end;z-index:50}.modal.open{display:flex}.sheet{background:#fff;width:100%;max-width:760px;margin:auto;border-radius:28px 28px 0 0;padding:18px;max-height:88vh;overflow:auto}.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#111827;color:white;padding:12px 16px;border-radius:999px;font-weight:900;display:none;z-index:80}.toast.show{display:block;animation:pop .25s ease}.confetti{pointer-events:none;position:fixed;inset:0;overflow:hidden;z-index:70}.confetti i{position:absolute;font-style:normal;animation:fall 1.6s linear forwards}.danger-zone{border:1px dashed #fca5a5;background:#fff1f2}.caption{font-weight:850;color:#7c3aed}.split-card{border-left:8px solid #7c3aed}.split-card.money{border-left-color:#16a34a}.note{background:#f8fafc;border:1px solid #e2e8f0;border-radius:16px;padding:10px;color:#475569;font-weight:750}
+    @keyframes fall{to{transform:translateY(105vh) rotate(720deg);opacity:0}}@keyframes pop{from{transform:translateX(-50%) scale(.9)}to{transform:translateX(-50%) scale(1)}}
+    .floating{position:fixed;right:16px;bottom:16px;z-index:30;display:grid;gap:8px}.hidden{display:none!important}.empty{padding:16px;border:1px dashed var(--line);border-radius:18px;color:var(--muted);background:#fff}
+    .authbar{max-width:1180px;margin:14px auto -2px;padding:0 16px}.auth-card{background:rgba(255,255,255,.95);border:1px solid var(--line);box-shadow:0 10px 28px rgba(31,41,55,.07);border-radius:20px;padding:12px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}.auth-form{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.auth-form input{width:220px;padding:10px;border-radius:12px}.sync-dot{display:inline-flex;align-items:center;gap:7px;font-weight:900}.sync-dot:before{content:'';width:10px;height:10px;border-radius:99px;background:#f59e0b;display:inline-block}.sync-dot.online:before{background:#22c55e}.sync-dot.offline:before{background:#ef4444}
+    @media(max-width:780px){.app{padding:12px 12px 96px}.grid{grid-template-columns:1fr}.span-8,.span-6,.span-4,.span-3,.span-12{grid-column:span 1}.two,.three,.money-grid{grid-template-columns:1fr 1fr}.action-grid{grid-template-columns:1fr 1fr}.hero{padding:20px}.card{padding:14px;border-radius:20px}.tabs{margin-left:-12px;margin-right:-12px;padding-left:12px}.floating{left:12px;right:12px}.floating .btn{width:100%}}
+  </style>
+</head>
+<body>
+  <div class="confetti" id="confetti"></div><div class="toast" id="toast"></div>
+  <div class="authbar" id="authBar"></div>
+  <main class="app">
+    <section class="hero">
+      <div class="eyebrow">Knox Family Learning App</div><h1>Knox Family Book Club</h1>
+      <p>Run each meeting, track learning wins, award prize money manually, save vocabulary words, and celebrate every reader.</p>
+      <div class="hero-actions"><button class="btn gold" onclick="openSessionModal()">Start New Session</button><button class="btn" onclick="showTab('live')">Live Tracker</button><button class="btn" onclick="exportData()">Export Backup</button><label class="btn"><input type="file" accept="application/json" onchange="importData(event)" hidden>Import</label></div>
+    </section>
+    <nav class="tabs" id="tabs"></nav>
+    <section id="dashboard" class="section active"></section>
+    <section id="family" class="section"></section>
+    <section id="live" class="section"></section>
+    <section id="questions" class="section"></section>
+    <section id="reading" class="section"></section>
+    <section id="leaderboards" class="section"></section>
+    <section id="sessions" class="section"></section>
+    <section id="settings" class="section"></section>
+  </main>
+  <div class="floating"><button class="btn primary" onclick="undoLastAction()">↩ Undo Last Action</button></div>
+  <div class="modal" id="modal"><div class="sheet" id="modalContent"></div></div>
+<script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore-compat.js"></script>
+<script>
+const KEY='knoxBookClub.v2.independent';
+
+// Firebase is now the shared database for the app.
+// This config connects this website to your Knox Family Book Club Firebase project.
+const firebaseConfig = {
+  apiKey: "AIzaSyAeQl5_o9T18N3JdxrM1e7QVORNADWAKVc",
+  authDomain: "knox-family-book-club.firebaseapp.com",
+  projectId: "knox-family-book-club",
+  storageBucket: "knox-family-book-club.firebasestorage.app",
+  messagingSenderId: "749151767181",
+  appId: "1:749151767181:web:489c7c5cbdef6e62eab0c4",
+  measurementId: "G-TKZ9DBNV1K"
+};
+
+firebase.initializeApp(firebaseConfig);
+const auth = firebase.auth();
+const db = firebase.firestore();
+const cloudDoc = db.collection('bookClubs').doc('knoxFamily').collection('appState').doc('main');
+let currentUser = null;
+let cloudReady = false;
+let applyingCloud = false;
+let saveTimer = null;
+
+const tabs=[['dashboard','Dashboard'],['family','Family'],['live','Live Tracker'],['questions','Questions'],['reading','Reading'],['leaderboards','Leaderboards'],['sessions','Sessions'],['settings','Settings']];
+const colors=['#0ea5e9','#22c55e','#ec4899','#f97316','#7c3aed','#ef4444','#14b8a6','#eab308'];
+const id=()=>Math.random().toString(36).slice(2,10)+Date.now().toString(36).slice(-4);
+const money=n=>'$'+Number(n||0).toFixed(2).replace('.00','');
+const esc=s=>String(s??'').replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]));
+function fresh(){return{schema:2,settings:{book:'Hatchet',session:'Weekly Book Club',chapters:'Chapters 1–4',facilitators:'Dad',discussionLeaders:'',vocabDetectives:'',favoriteSceneTeam:'Everyone',finalChallenge:'Final Question',genre:'Adventure',chapterNow:1,totalChapters:19,moneyPresets:[1,2,5]},players:[seed('Alex','🎮','#0ea5e9'),seed('Breon','🧠','#22c55e'),seed('Layla','🌟','#ec4899')],current:null,sessions:[],questions:[],vocab:[],scenes:[],prompts:[],booksCompleted:0,history:[]}}
+function seed(name,emoji,color){return{id:id(),name,emoji,color,pic:'',knowledge:{correct:0,vocab:0,prompts:0,scenes:0,finals:0,bonus:0,streak:0,badges:[]},earnings:{today:0,session:0,lifetime:0}}}
+function cleanPlayer(p,i=0){return{id:p.id||id(),name:p.name||'Reader',emoji:p.emoji||'📚',color:p.color||colors[i%colors.length],pic:p.pic||'',knowledge:{correct:+(p.knowledge?.correct??p.correct??0),vocab:+(p.knowledge?.vocab??0),prompts:+(p.knowledge?.prompts??0),scenes:+(p.knowledge?.scenes??0),finals:+(p.knowledge?.finals??0),bonus:+(p.knowledge?.bonus??0),streak:+(p.knowledge?.streak??p.streak??0),badges:[...(p.knowledge?.badges??p.badges??[])]},earnings:{today:+(p.earnings?.today??p.today??0),session:+(p.earnings?.session??p.today??0),lifetime:+(p.earnings?.lifetime??p.lifetime??0)}}}
+function normalizeState(raw){
+  const n=fresh();
+  if(!raw || typeof raw !== 'object') return n;
+  raw.schema=2;
+  raw.settings={...n.settings,...(raw.settings||{})};
+  raw.players=(raw.players&&raw.players.length?raw.players:n.players).map(cleanPlayer);
+  raw.current=raw.current||null;
+  raw.sessions=raw.sessions||[];
+  raw.questions=raw.questions||[];
+  raw.vocab=raw.vocab||[];
+  raw.scenes=raw.scenes||[];
+  raw.prompts=raw.prompts||[];
+  raw.booksCompleted=+(raw.booksCompleted||0);
+  delete raw.updatedAt; delete raw.updatedBy;
+  raw.history=raw.history||[];
+  return raw;
+}
+function load(){try{const raw=JSON.parse(localStorage.getItem(KEY));if(raw&&raw.schema===2)return normalizeState(raw)}catch(e){} try{const old=JSON.parse(localStorage.getItem('knoxBookClub.v1'));if(old?.players){const n=fresh();n.settings={...n.settings,...(old.settings||{})};delete n.settings.dollarsCorrect;delete n.settings.bonusMoney;delete n.settings.finalReward;n.players=old.players.map(cleanPlayer);n.sessions=old.sessions||[];n.questions=old.questions||[];n.vocab=old.vocab||[];n.scenes=old.scenes||[];n.prompts=old.prompts||[];n.booksCompleted=old.booksCompleted||0;return normalizeState(n)}}catch(e){} return fresh()}
+let state=load();
+let activeTab='dashboard';
+function localSave(){localStorage.setItem(KEY,JSON.stringify(state));}
+function cloudSafeState(){return {...state, history:[], updatedAt: firebase.firestore.FieldValue.serverTimestamp(), updatedBy: currentUser?.email || 'unknown'};}
+function queueCloudSave(){
+  if(!currentUser || applyingCloud) return;
+  clearTimeout(saveTimer);
+  saveTimer=setTimeout(async()=>{
+    try{await cloudDoc.set(cloudSafeState(),{merge:true});setSyncStatus('Synced to Firestore','online');}
+    catch(err){console.error(err);setSyncStatus('Firestore save blocked','offline');toast('Could not save to Firestore');}
+  },350);
+}
+function save(){state.players.forEach(unlockBadges);localSave();render();queueCloudSave()}
+
+function setSyncStatus(text,mode='offline'){const el=document.getElementById('syncStatus');if(el){el.textContent=text;el.className='sync-dot '+mode;}}
+function renderAuth(){
+  const bar=document.getElementById('authBar');
+  if(!bar) return;
+  if(currentUser){bar.innerHTML=`<div class="auth-card"><div><b>Signed in:</b> ${esc(currentUser.email)}<br><span id="syncStatus" class="sync-dot ${cloudReady?'online':'offline'}">${cloudReady?'Synced to Firestore':'Connecting to Firestore'}</span></div><button class="btn small red" onclick="logout()">Log Out</button></div>`;}
+  else{bar.innerHTML=`<div class="auth-card"><div><b>Firebase Login Required</b><br><span class="muted">Log in so the same Book Club data syncs on every device.</span></div><div class="auth-form"><input id="loginEmail" type="email" placeholder="Email"><input id="loginPassword" type="password" placeholder="Password"><button class="btn small primary" onclick="login()">Log In</button></div></div>`;}
+}
+async function login(){
+  const email=document.getElementById('loginEmail')?.value.trim();
+  const pass=document.getElementById('loginPassword')?.value;
+  if(!email||!pass) return toast('Enter email and password');
+  try{await auth.signInWithEmailAndPassword(email,pass);toast('Logged in');}
+  catch(err){console.error(err);toast('Login failed. Check Firebase Authentication.');}
+}
+function logout(){auth.signOut();}
+auth.onAuthStateChanged(user=>{
+  currentUser=user;
+  renderAuth();
+  if(!user){cloudReady=false;render();return;}
+  setSyncStatus('Connecting to Firestore','offline');
+  cloudDoc.onSnapshot(async snap=>{
+    try{
+      if(snap.exists){
+        applyingCloud=true;
+        const cloud=normalizeState(snap.data());
+        state={...cloud, history:state.history||[]};
+        localSave();
+        cloudReady=true;
+        renderAuth();
+        render();
+        applyingCloud=false;
+        setSyncStatus('Synced to Firestore','online');
+      }else{
+        await cloudDoc.set(cloudSafeState(),{merge:true});
+        cloudReady=true;renderAuth();setSyncStatus('Created Firestore database','online');
+      }
+    }catch(err){applyingCloud=false;console.error(err);setSyncStatus('Firestore load blocked','offline');toast('Firestore rules may be blocking access');}
+  },err=>{console.error(err);setSyncStatus('Firestore connection blocked','offline');toast('Firestore connection blocked');});
+});
+
+function snapshot(label){state.history=state.history||[];state.history.push(JSON.stringify({...state,history:[]}));if(state.history.length>30)state.history.shift()}
+function undoLastAction(){if(!state.history?.length)return toast('Nothing to undo');state=JSON.parse(state.history.pop());save();toast('Last action undone')}
+function toast(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),1600)}
+function showTab(tab){activeTab=tab;document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));document.getElementById(tab).classList.add('active');document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('active',b.dataset.tab===tab));window.scrollTo({top:0,behavior:'smooth'})}
+function session(){if(!state.current){state.current={id:id(),date:new Date().toISOString(),book:state.settings.book,chapters:state.settings.chapters,facilitators:state.settings.facilitators,notes:'',knowledge:{correct:0,vocab:0,prompts:0,scenes:0,finals:0,bonus:0},money:0,actions:[]}}return state.current}
+function player(pid){return state.players.find(p=>p.id===pid)}
+function record(kind,pid,label,value){session().actions.unshift({id:id(),time:new Date().toISOString(),kind,pid,label,value});if(session().actions.length>60)session().actions.pop()}
+function awardKnowledge(pid,type){const p=player(pid);if(!p)return;snapshot(type);const k=p.knowledge,s=session();if(type==='correct'){k.correct++;k.streak++;s.knowledge.correct++;addAutoQuestion(pid)}if(type==='vocab'){k.vocab++;s.knowledge.vocab++;quickVocab(pid)}if(type==='scene'){k.scenes++;s.knowledge.scenes++;quickScene(pid)}if(type==='prompt'){k.prompts++;s.knowledge.prompts++;quickPrompt(pid)}if(type==='finals'){k.finals++;k.streak++;s.knowledge.finals++}if(type==='bonus'){k.bonus++;s.knowledge.bonus++}record('knowledge',pid,type,1);save();confetti();toast('Learning stat saved')}
+function awardMoney(pid,amount,label='Prize money'){const p=player(pid);amount=Number(amount);if(!p||!amount)return;snapshot(label);p.earnings.today+=amount;p.earnings.session+=amount;p.earnings.lifetime+=amount;session().money+=amount;record('money',pid,label,amount);save();if(amount>0)confetti();toast(`${amount>0?'Added':'Removed'} ${money(Math.abs(amount))}`)}
+function customMoney(pid,sign=1){const val=Number(prompt(sign>0?'Enter amount to add':'Enter amount to remove','1'));if(!val||val<0)return;awardMoney(pid,sign*Math.abs(val),sign>0?'Custom award':'Money correction')}
+function addAutoQuestion(pid){state.questions.unshift({id:id(),text:'Live correct answer',pid,note:'Saved from Live Tracker',done:true,favorite:false,date:new Date().toISOString()})}
+function quickVocab(pid){state.vocab.unshift({id:id(),word:'Vocabulary discovery',def:'Add definition later',pid,chapter:state.settings.chapters,date:new Date().toISOString()})}
+function quickScene(pid){state.scenes.unshift({id:id(),pid,scene:'Favorite scene shared live',reason:'Add reason later',date:new Date().toISOString()})}
+function quickPrompt(pid){state.prompts.unshift({id:id(),pid,used:'Prompt challenge completed',learned:'Add notes later',improved:'',done:true,date:new Date().toISOString()})}
+function caption(p){const k=p.knowledge,e=p.earnings;if(k.correct>=10)return 'Answer legend 🏆';if(k.streak>=3)return 'Hot streak reader 🔥';if(k.vocab>=3)return 'Word hunter 📖';if(k.prompts>=2)return 'Prompt wizard 🪄';if(e.today>=5)return 'Prize winner 💵';return 'Ready to shine ✨'}
+function unlockBadges(p){const k=p.knowledge,b=[];if(k.correct>=5)b.push('🏆 Discussion Champion');if(k.vocab>=3)b.push('📖 Vocabulary Master');if(k.prompts>=1)b.push('🪄 Prompt Wizard');if(k.scenes>=2)b.push('🎬 Deep Thinker');if(k.finals>=1)b.push('🏁 Final Challenge Star');if(k.streak>=3)b.push('🔥 Reading Streak');if(k.bonus>=3)b.push('⭐ Knowledge Star');p.knowledge.badges=[...new Set([...(k.badges||[]),...b])]}
+function totals(){const today=state.players.reduce((a,p)=>a+p.earnings.today,0),sessionMoney=state.players.reduce((a,p)=>a+p.earnings.session,0),life=state.players.reduce((a,p)=>a+p.earnings.lifetime,0);const correct=state.players.reduce((a,p)=>a+p.knowledge.correct,0),vocab=state.players.reduce((a,p)=>a+p.knowledge.vocab,0),prompts=state.players.reduce((a,p)=>a+p.knowledge.prompts,0);return{today,sessionMoney,life,correct,vocab,prompts}}
+function topBy(fn){return [...state.players].sort((a,b)=>fn(b)-fn(a))[0]}
+function render(){document.getElementById('tabs').innerHTML=tabs.map(([idv,label])=>`<button class="tab ${idv===activeTab?'active':''}" data-tab="${idv}" onclick="showTab('${idv}')">${label}</button>`).join('');renderDashboard();renderFamily();renderLive();renderQuestions();renderReading();renderLeaderboards();renderSessions();renderSettings();document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));document.getElementById(activeTab).classList.add('active')}
+function renderDashboard(){const s=state.settings,t=totals(),prog=Math.min(100,Math.round((s.chapterNow/Math.max(1,s.totalChapters))*100)),kl=topBy(p=>p.knowledge.correct+p.knowledge.vocab+p.knowledge.prompts+p.knowledge.finals+p.knowledge.bonus),he=topBy(p=>p.earnings.today);dashboard.innerHTML=`<div class="grid"><div class="card span-8"><h2>📚 Today’s Meeting</h2><p class="muted">${esc(s.book)}</p><div>${['Session: '+s.session,'Chapters: '+s.chapters,'Facilitators: '+s.facilitators,'Discussion Leaders: '+(s.discussionLeaders||'Not assigned'),'Vocabulary Detectives: '+(s.vocabDetectives||'Not assigned'),'Favorite Scene Team: '+(s.favoriteSceneTeam||'Everyone'),'Final Challenge: '+s.finalChallenge].map(x=>`<span class="pill">${esc(x)}</span>`).join('')}</div><br><div class="progress"><div class="bar" style="width:${prog}%"></div></div><p class="muted">Reading progress: Chapter ${s.chapterNow} of ${s.totalChapters} (${prog}%)</p></div><div class="card span-4"><h2>⚡ Live Controls</h2><p class="muted">Learning and money are tracked separately.</p><button class="btn primary full" onclick="showTab('live')">Open Live Tracker</button></div><div class="card span-6 split-card"><h2>🧠 Knowledge</h2><div class="two"><div class="stat"><small>Correct Answers Today</small><b>${t.correct}</b></div><div class="stat"><small>Vocabulary Words Found</small><b>${t.vocab}</b></div><div class="stat"><small>Prompt Challenges</small><b>${t.prompts}</b></div><div class="stat"><small>Current Knowledge Leader</small><b>${kl?esc(kl.name):'—'}</b></div></div></div><div class="card span-6 split-card money"><h2>💵 Money</h2><div class="two"><div class="stat"><small>Today’s Prize Pool</small><b>${money(t.today)}</b></div><div class="stat"><small>Session Prize Pool</small><b>${money(t.sessionMoney)}</b></div><div class="stat"><small>Lifetime Prize Money</small><b>${money(t.life)}</b></div><div class="stat"><small>Highest Earner Today</small><b>${he?esc(he.name):'—'}</b></div></div></div><div class="card span-3"><div class="metric"><span>Total sessions</span><b>${state.sessions.length}</b></div></div><div class="card span-3"><div class="metric"><span>Books completed</span><b>${state.booksCompleted}</b></div></div><div class="card span-3"><div class="metric"><span>Questions</span><b>${state.questions.length}</b></div></div><div class="card span-3"><div class="metric"><span>Saved Words</span><b>${state.vocab.length}</b></div></div><div class="card span-12"><h2>🏅 Knowledge Badges</h2>${state.players.flatMap(p=>(p.knowledge.badges||[]).map(b=>`<span class="badge">${p.emoji} ${esc(p.name)}: ${b}</span>`)).join('')||'<p class="muted">Badges unlock from learning achievements.</p>'}</div></div>`}
+function avatar(p){return p.pic?`<img class="avatar" src="${p.pic}" alt="${esc(p.name)}">`:esc(p.emoji)}
+function playerHTML(p,quick=false){const k=p.knowledge,e=p.earnings;return `<div class="card player-card" style="border-top:8px solid ${p.color}"><div class="player-top"><div class="avatar" style="background:${p.color}22">${avatar(p)}</div><div><div class="player-name">${esc(p.name)}</div><div class="caption">${caption(p)}</div></div></div><div class="mini-title">Knowledge</div><div class="stats"><div class="stat"><small>Correct Answers</small><b>${k.correct}</b></div><div class="stat"><small>Vocabulary</small><b>${k.vocab}</b></div><div class="stat"><small>Prompt Challenges</small><b>${k.prompts}</b></div><div class="stat"><small>Current Streak</small><b>${k.streak}</b></div></div><div>${(k.badges||[]).map(b=>`<span class="badge">${b}</span>`).join('')}</div><div class="mini-title">Earnings</div><div class="stats"><div class="stat"><small>Today’s Earnings</small><b>${money(e.today)}</b></div><div class="stat"><small>Lifetime Earnings</small><b>${money(e.lifetime)}</b></div></div>${quick?liveActions(p):`<div class="action-grid" style="margin-top:12px"><button class="btn" onclick="editPlayer('${p.id}')">Edit</button><button class="btn red" onclick="deletePlayer('${p.id}')">Remove</button></div>`}</div>`}
+function liveActions(p){return `<div class="mini-title">Knowledge Actions</div><div class="action-grid"><button class="btn green" onclick="awardKnowledge('${p.id}','correct')">✅ Correct Answer</button><button class="btn blue" onclick="awardKnowledge('${p.id}','vocab')">📖 Vocabulary</button><button class="btn purple" onclick="awardKnowledge('${p.id}','scene')">🎬 Favorite Scene</button><button class="btn gold" onclick="awardKnowledge('${p.id}','prompt')">🪄 Prompt Challenge</button><button class="btn" onclick="awardKnowledge('${p.id}','finals')">🏁 Final Challenge</button><button class="btn" onclick="awardKnowledge('${p.id}','bonus')">⭐ Knowledge Bonus</button></div><div class="mini-title">Money Actions</div><div class="money-grid">${state.settings.moneyPresets.map(v=>`<button class="btn green" onclick="awardMoney('${p.id}',${v},'Manual award')">+${money(v)}</button>`).join('')}<button class="btn green" onclick="customMoney('${p.id}',1)">Custom</button></div><div class="action-grid" style="margin-top:8px"><button class="btn red" onclick="customMoney('${p.id}',-1)">Remove Money</button><button class="btn" onclick="undoLastAction()">Undo Last Action</button></div>`}
+function renderFamily(){family.innerHTML=`<div class="grid"><div class="card span-12"><div class="metric"><div><h2>👨‍👩‍👧‍👦 Family Members</h2><p class="muted">Profiles show learning stats separately from prize money.</p></div><button class="btn primary" onclick="editPlayer()">Add Member</button></div></div>${state.players.map(p=>`<div class="span-4">${playerHTML(p,false)}</div>`).join('')}</div>`}
+function renderLive(){const recent=session().actions.slice(0,8);live.innerHTML=`<div class="grid"><div class="card span-12"><h2>⚡ Live Question Tracker</h2><p class="note">Correct answers do not add money. Use the money buttons only when a facilitator chooses to award cash.</p><div class="hero-actions"><button class="btn red" onclick="resetToday()">Reset Today’s Money</button><button class="btn primary" onclick="endSession()">End Session</button></div></div>${state.players.map(p=>`<div class="span-4">${playerHTML(p,true)}</div>`).join('')}<div class="card span-12"><h2>Recent Actions</h2><div class="list">${recent.map(a=>`<div class="row"><span>${a.kind==='money'?'💵':'🧠'} ${esc(name(a.pid))} — ${esc(a.label)}</span><b>${a.kind==='money'?money(a.value):'+'+a.value}</b></div>`).join('')||'<div class="empty">No live actions yet.</div>'}</div></div></div>`}
+function opts(selected=''){return state.players.map(p=>`<option value="${p.id}" ${p.id===selected?'selected':''}>${p.emoji} ${esc(p.name)}</option>`).join('')} function name(pid){return (state.players.find(p=>p.id==pid)||{}).name||'Unknown'}
+function renderQuestions(){questions.innerHTML=`<div class="grid"><div class="card span-6"><h2>❓ Add Discussion Question</h2><div class="form"><input id="qText" placeholder="Question asked"><select id="qPid">${opts()}</select><textarea id="qNote" placeholder="Notes"></textarea><button class="btn primary" onclick="addQuestion()">Save Question</button></div></div><div class="card span-6"><h2>📖 Add Vocabulary Word</h2><div class="form"><input id="vWord" placeholder="New word"><input id="vDef" placeholder="Definition"><select id="vPid">${opts()}</select><input id="vChap" placeholder="Chapter"><button class="btn blue" onclick="addVocab()">Save Word</button></div></div><div class="card span-6"><h2>🎬 Favorite Scene</h2><div class="form"><select id="sPid">${opts()}</select><textarea id="sScene" placeholder="Favorite scene"></textarea><textarea id="sReason" placeholder="Why they chose it"></textarea><button class="btn purple" onclick="addScene()">Save Scene</button></div></div><div class="card span-6"><h2>🪄 Prompt Challenge</h2><div class="form"><select id="pPid">${opts()}</select><input id="pUsed" placeholder="Prompt used"><textarea id="pLearned" placeholder="What was learned"></textarea><textarea id="pImproved" placeholder="Improved prompt"></textarea><button class="btn gold" onclick="addPrompt()">Save Challenge</button></div></div><div class="card span-12"><h2>Question History</h2><div class="list">${state.questions.map(q=>`<div class="row"><div><b>${esc(q.text)}</b><p class="muted">Answered by ${esc(name(q.pid))} • ${new Date(q.date).toLocaleDateString()}</p><p>${esc(q.note||'')}</p></div><button class="btn small" onclick="toggleFav('${q.id}')">${q.favorite?'⭐':'☆'}</button></div>`).join('')||'<div class="empty">No questions yet.</div>'}</div></div><div class="card span-12"><h2>Family Vocabulary History</h2><div class="list">${state.vocab.map(v=>`<div class="row"><div><b>${esc(v.word)}</b><p>${esc(v.def||'No definition yet')}</p><p class="muted">Found by ${esc(name(v.pid))} • ${esc(v.chapter||'')}</p></div></div>`).join('')||'<div class="empty">No vocabulary words yet.</div>'}</div></div></div>`}
+function renderReading(){const s=state.settings,prog=Math.min(100,Math.round((s.chapterNow/Math.max(1,s.totalChapters))*100));reading.innerHTML=`<div class="grid"><div class="card span-8"><h2>📘 Reading Progress</h2><h3>${esc(s.book)}</h3><div class="progress"><div class="bar" style="width:${prog}%"></div></div><p>Chapter ${s.chapterNow} of ${s.totalChapters}</p><div class="two"><button class="btn" onclick="snapshot('chapter');state.settings.chapterNow=Math.max(1,state.settings.chapterNow-1);save()">Previous Chapter</button><button class="btn primary" onclick="snapshot('chapter');state.settings.chapterNow=Math.min(state.settings.totalChapters,state.settings.chapterNow+1);save()">Complete Chapter</button></div></div><div class="card span-4"><h2>🏁 Books Completed</h2><b style="font-size:44px">${state.booksCompleted}</b><button class="btn gold full" onclick="snapshot('book complete');state.booksCompleted++;save();confetti()">Mark Book Completed</button></div></div>`}
+function leaders(fn){return [...state.players].sort((a,b)=>fn(b)-fn(a))} function lb(title,fn,fmt=x=>x){return `<div class="card span-6"><h2>${title}</h2><div class="list">${leaders(fn).map((p,i)=>`<div class="row leader-row"><div class="rank">${i+1}</div><div><b>${p.emoji} ${esc(p.name)}</b><p class="muted">${caption(p)}</p></div><b>${fmt(fn(p))}</b></div>`).join('')}</div></div>`}
+function renderLeaderboards(){leaderboards.innerHTML=`<div class="grid"><div class="card span-12"><h2>🧠 Knowledge Leaderboards</h2><p class="muted">These rankings ignore prize money.</p></div>${lb('✅ Most Correct Answers',p=>p.knowledge.correct)}${lb('🏆 Current Knowledge Leader',p=>p.knowledge.correct+p.knowledge.vocab+p.knowledge.prompts+p.knowledge.scenes+p.knowledge.finals+p.knowledge.bonus)}${lb('🔥 Longest Correct Answer Streak',p=>p.knowledge.streak)}${lb('📖 Vocabulary Champion',p=>p.knowledge.vocab)}${lb('🪄 Prompt Challenge Champion',p=>p.knowledge.prompts)}<div class="card span-12"><h2>💵 Money Leaderboards</h2><p class="muted">These rankings use only manually awarded money.</p></div>${lb('💵 Today’s Earnings',p=>p.earnings.today,money)}${lb('🎁 Session Earnings',p=>p.earnings.session,money)}${lb('🏦 Lifetime Earnings',p=>p.earnings.lifetime,money)}</div>`}
+function renderSessions(){sessions.innerHTML=`<div class="grid"><div class="card span-12"><h2>🗂 Session Management</h2><button class="btn primary" onclick="openSessionModal()">Start / Edit Current Session</button></div>${state.sessions.map(s=>`<div class="card span-6"><h3>${esc(s.book)}</h3><p class="muted">${new Date(s.date).toLocaleString()} • ${esc(s.chapters)}</p><p><b>Facilitators:</b> ${esc(s.facilitators||'')}</p><p><b>Knowledge:</b> ${(s.knowledge?.correct||0)} correct, ${(s.knowledge?.vocab||0)} words, ${(s.knowledge?.prompts||0)} prompts</p><p><b>Money Awarded:</b> ${money(s.money||0)}</p><p>${esc(s.notes||'')}</p><button class="btn" onclick="editSavedSession('${s.id}')">Edit</button> <button class="btn red" onclick="deleteSession('${s.id}')">Delete</button></div>`).join('')||'<div class="card span-12"><div class="empty">Previous sessions will appear here after you end a session.</div></div>'}</div>`}
+function renderSettings(){const s=state.settings;settings.innerHTML=`<div class="grid"><div class="card span-8"><h2>⚙️ Book Club Setup</h2><div class="form"><label>Current Book<input id="setBook" value="${esc(s.book)}"></label><label>Current Session<input id="setSession" value="${esc(s.session)}"></label><label>Chapters Covered<input id="setChapters" value="${esc(s.chapters)}"></label><label>Facilitators<input id="setFac" value="${esc(s.facilitators)}"></label><label>Discussion Leaders<input id="setDisc" value="${esc(s.discussionLeaders)}"></label><label>Vocabulary Detectives<input id="setVoc" value="${esc(s.vocabDetectives)}"></label><label>Favorite Scene Team<input id="setFavTeam" value="${esc(s.favoriteSceneTeam)}"></label><label>Final Challenge<input id="setFinal" value="${esc(s.finalChallenge)}"></label><div class="two"><label>Current Chapter<input id="setChapNow" type="number" value="${s.chapterNow}"></label><label>Total Chapters<input id="setTotalChap" type="number" value="${s.totalChapters}"></label></div><button class="btn primary" onclick="saveSettings()">Save Setup</button></div></div><div class="card span-4"><h2>💵 Manual Money Presets</h2><p class="muted">These buttons only create quick cash awards. Learning actions never use them automatically.</p><div class="form"><label>Preset 1<input id="r1" type="number" step=".25" value="${s.moneyPresets[0]||1}"></label><label>Preset 2<input id="r2" type="number" step=".25" value="${s.moneyPresets[1]||2}"></label><label>Preset 3<input id="r3" type="number" step=".25" value="${s.moneyPresets[2]||5}"></label><button class="btn gold" onclick="saveSettings()">Save Presets</button></div></div><div class="card span-12 danger-zone"><h2>Danger Zone</h2><button class="btn red" onclick="hardReset()">Delete All App Data</button></div></div>`}
+function editPlayer(pid){const p=pid?player(pid):seed('', '📚', colors[state.players.length%colors.length]);modalContent.innerHTML=`<h2>${pid?'Edit':'Add'} Family Member</h2><div class="form"><input id="plName" placeholder="Name" value="${esc(p.name)}"><input id="plEmoji" placeholder="Emoji" value="${esc(p.emoji)}"><input id="plColor" type="color" value="${p.color}"><label>Profile Picture<input id="plPic" type="file" accept="image/*"></label><button class="btn primary" onclick="savePlayer('${p.id}','${pid||''}')">Save Player</button><button class="btn" onclick="closeModal()">Cancel</button></div>`;modal.classList.add('open')}
+function savePlayer(pid,exists){const done=pic=>{snapshot('player edit');let p=exists?player(pid):seed('', '📚', colors[state.players.length%colors.length]);Object.assign(p,{id:pid,name:plName.value||'Reader',emoji:plEmoji.value||'📚',color:plColor.value,pic:pic??p.pic});if(!exists)state.players.push(p);closeModal();save()};const f=plPic.files[0];if(f){const r=new FileReader();r.onload=()=>done(r.result);r.readAsDataURL(f)}else done(null)}
+function deletePlayer(pid){if(confirm('Remove this family member?')){snapshot('remove player');state.players=state.players.filter(p=>p.id!==pid);save()}}
+function closeModal(){modal.classList.remove('open')} modal.onclick=e=>{if(e.target===modal)closeModal()}
+function openSessionModal(){const s=state.current||session();modalContent.innerHTML=`<h2>Start / Edit Session</h2><div class="form"><input id="mBook" value="${esc(s.book)}"><input id="mChapters" value="${esc(s.chapters)}"><input id="mFac" value="${esc(s.facilitators)}"><textarea id="mNotes" placeholder="Session notes">${esc(s.notes||'')}</textarea><button class="btn primary" onclick="saveSessionModal()">Save Session</button><button class="btn" onclick="closeModal()">Close</button></div>`;modal.classList.add('open')}
+function saveSessionModal(){snapshot('session edit');const s=session();s.book=mBook.value;s.chapters=mChapters.value;s.facilitators=mFac.value;s.notes=mNotes.value;state.settings.book=s.book;state.settings.chapters=s.chapters;state.settings.facilitators=s.facilitators;closeModal();save();toast('Session saved')}
+function endSession(){if(!state.current)return toast('No live session yet');snapshot('end session');state.sessions.unshift({...state.current,ended:new Date().toISOString()});state.current=null;state.players.forEach(p=>{p.earnings.today=0;p.earnings.session=0});save();confetti();toast('Session ended and saved')}
+function resetToday(){if(confirm('Reset today’s money only? Learning stats stay saved.')){snapshot('reset money');state.players.forEach(p=>p.earnings.today=0);save()}}
+function editSavedSession(sid){const s=state.sessions.find(x=>x.id===sid);if(!s)return;modalContent.innerHTML=`<h2>Edit Saved Session</h2><div class="form"><input id="eBook" value="${esc(s.book)}"><input id="eChapters" value="${esc(s.chapters)}"><input id="eFac" value="${esc(s.facilitators)}"><textarea id="eNotes">${esc(s.notes||'')}</textarea><button class="btn primary" onclick="saveSavedSession('${sid}')">Save Changes</button><button class="btn" onclick="closeModal()">Close</button></div>`;modal.classList.add('open')}
+function saveSavedSession(sid){snapshot('saved session edit');const s=state.sessions.find(x=>x.id===sid);if(s){s.book=eBook.value;s.chapters=eChapters.value;s.facilitators=eFac.value;s.notes=eNotes.value}closeModal();save();toast('Session updated')}
+function deleteSession(sid){if(confirm('Delete this session?')){snapshot('delete session');state.sessions=state.sessions.filter(s=>s.id!==sid);save()}}
+function addQuestion(){snapshot('add question');state.questions.unshift({id:id(),text:qText.value||'Discussion question',pid:qPid.value,note:qNote.value,done:true,favorite:false,date:new Date().toISOString()});save()}
+function toggleFav(qid){const q=state.questions.find(q=>q.id===qid);if(q){q.favorite=!q.favorite;save()}}
+function addVocab(){snapshot('add vocab');const pid=vPid.value;state.vocab.unshift({id:id(),word:vWord.value||'New word',def:vDef.value,pid,chapter:vChap.value,date:new Date().toISOString()});const p=player(pid);if(p){p.knowledge.vocab++;session().knowledge.vocab++;record('knowledge',pid,'vocab',1)}save()}
+function addScene(){snapshot('add scene');const pid=sPid.value;state.scenes.unshift({id:id(),pid,scene:sScene.value,reason:sReason.value,date:new Date().toISOString()});const p=player(pid);if(p){p.knowledge.scenes++;session().knowledge.scenes++;record('knowledge',pid,'scene',1)}save();toast('Favorite scene saved')}
+function addPrompt(){snapshot('add prompt');const pid=pPid.value;state.prompts.unshift({id:id(),pid,used:pUsed.value,learned:pLearned.value,improved:pImproved.value,done:true,date:new Date().toISOString()});const p=player(pid);if(p){p.knowledge.prompts++;session().knowledge.prompts++;record('knowledge',pid,'prompt',1)}save();toast('Prompt challenge saved')}
+function saveSettings(){snapshot('settings');Object.assign(state.settings,{book:setBook.value,session:setSession.value,chapters:setChapters.value,facilitators:setFac.value,discussionLeaders:setDisc.value,vocabDetectives:setVoc.value,favoriteSceneTeam:setFavTeam.value,finalChallenge:setFinal.value,chapterNow:+setChapNow.value,totalChapters:+setTotalChap.value,moneyPresets:[+r1.value||1,+r2.value||2,+r3.value||5]});save();toast('Settings saved')}
+function exportData(){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(state,null,2)],{type:'application/json'}));a.download='knox-family-book-club-backup.json';a.click()}
+function importData(e){const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{state=JSON.parse(r.result);state.schema=2;state.players=(state.players||[]).map(cleanPlayer);save();toast('Backup imported')}catch(err){toast('Could not import file')}};r.readAsText(f)}
+function hardReset(){if(confirm('Delete everything? This also resets the shared Firestore data after you are logged in.')){localStorage.removeItem(KEY);state=fresh();save()}}
+function confetti(){const box=document.getElementById('confetti');['📚','⭐','💵','🏆','✨'].forEach(x=>{for(let j=0;j<7;j++){const el=document.createElement('i');el.textContent=x;el.style.left=Math.random()*100+'vw';el.style.top='-30px';el.style.fontSize=18+Math.random()*18+'px';el.style.animationDelay=(Math.random()*.35)+'s';box.appendChild(el);setTimeout(()=>el.remove(),1800)}})}
+renderAuth();
+render();
+</script>
+</body>
+</html>
